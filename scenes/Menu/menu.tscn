@@ -1,0 +1,210 @@
+[gd_scene format=3 uid="uid://dfta45rc1uo8p"]
+
+[ext_resource type="Script" uid="uid://ckcje17m8eqbx" path="res://scripts/menu_button.gd" id="1_6wcv6"]
+[ext_resource type="Texture2D" uid="uid://bx40bofn7yy27" path="res://icon.svg" id="2_2qf5f"]
+[ext_resource type="Script" uid="uid://ydbp624hdgdh" path="res://scripts/settings.gd" id="2_4e4iy"]
+
+[sub_resource type="Animation" id="Animation_con2f"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../settingsmenu:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-1163.0005, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_mhnvy"]
+resource_name = "ease out"
+length = 0.9
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.46666667, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(754, 0), Vector2(1152, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../settingsmenu:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.46666667, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-1163.0005, 0), Vector2(-458, 0), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_4ytvr"]
+_data = {
+&"RESET": SubResource("Animation_con2f"),
+&"ease out": SubResource("Animation_mhnvy")
+}
+
+[node name="menu" type="Control" unique_id=1751694986]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_6wcv6")
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="." unique_id=365671139]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+autoplay = true
+metadata/_edit_use_anchors_ = true
+
+[node name="settingsmenu" type="Control" parent="." unique_id=1187747583]
+layout_mode = 1
+anchor_left = 7.681039
+anchor_right = 8.681039
+anchor_bottom = 1.0
+offset_left = -10011.557
+offset_right = -10011.557
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_4e4iy")
+metadata/_edit_use_anchors_ = true
+
+[node name="back" type="Button" parent="settingsmenu" unique_id=1546873767]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.24200001
+anchor_top = 0.78900003
+anchor_right = 0.565
+anchor_bottom = 0.93500006
+offset_left = 0.2159729
+offset_top = -0.2720337
+offset_right = 0.11999512
+offset_bottom = 0.11993408
+text = "back"
+
+[node name="Sensitivity" type="HSlider" parent="settingsmenu" unique_id=627289816]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.081597224
+anchor_top = 0.24382716
+anchor_right = 0.2421875
+anchor_bottom = 0.27469134
+offset_bottom = 1.5258789e-05
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="settingsmenu/Sensitivity" unique_id=653610057]
+layout_mode = 0
+anchor_left = 0.23243243
+anchor_top = -1.35
+anchor_right = 0.66486484
+anchor_bottom = -0.2
+text = "Sensitivity"
+metadata/_edit_use_anchors_ = true
+
+[node name="Music" type="HSlider" parent="settingsmenu" unique_id=2013635000]
+layout_mode = 0
+anchor_left = 0.081597224
+anchor_top = 0.3580247
+anchor_right = 0.2421875
+anchor_bottom = 0.38271606
+metadata/_edit_use_anchors_ = true
+
+[node name="Label2" type="Label" parent="settingsmenu/Music" unique_id=133048972]
+layout_mode = 0
+anchor_left = 0.36756757
+anchor_top = -1.8750001
+anchor_right = 0.61621624
+anchor_bottom = -0.4375
+text = "Music"
+metadata/_edit_use_anchors_ = true
+
+[node name="mainmenu" type="Control" parent="." unique_id=1305358424]
+layout_mode = 1
+anchor_left = 4.283854
+anchor_right = 5.283854
+anchor_bottom = 1.0
+offset_left = -4935.0
+offset_right = -4934.9688
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect" type="TextureRect" parent="mainmenu" unique_id=165361003]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.3810764
+anchor_top = 0.060185198
+anchor_right = 0.58521336
+anchor_bottom = 0.36293897
+offset_right = 7.8342285
+offset_bottom = -68.18445
+scale = Vector2(0.9677605, 1.3666755)
+size_flags_vertical = 0
+texture = ExtResource("2_2qf5f")
+metadata/_edit_use_anchors_ = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="mainmenu" unique_id=258881933]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.3402778
+anchor_top = 0.47993827
+anchor_right = 0.6550022
+anchor_bottom = 0.9521795
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="start" type="Button" parent="mainmenu/VBoxContainer" unique_id=1725847436]
+layout_mode = 2
+size_flags_vertical = 3
+text = "start"
+
+[node name="settings" type="Button" parent="mainmenu/VBoxContainer" unique_id=563859973]
+layout_mode = 2
+size_flags_vertical = 3
+text = "settings"
+
+[node name="exit" type="Button" parent="mainmenu/VBoxContainer" unique_id=957019561]
+layout_mode = 2
+size_flags_vertical = 3
+text = "quit from game"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1904779586]
+root_node = NodePath("../mainmenu")
+libraries/ = SubResource("AnimationLibrary_4ytvr")
+
+[connection signal="finished" from="VideoStreamPlayer" to="." method="_on_video_stream_player_finished"]
+[connection signal="pressed" from="settingsmenu/back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="mainmenu/VBoxContainer/start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="mainmenu/VBoxContainer/settings" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="mainmenu/VBoxContainer/exit" to="." method="_on_exit_pressed"]
